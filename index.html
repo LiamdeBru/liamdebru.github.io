@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>★ THE INTERNET ZONE ★</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #000033;
+    background-image:
+        radial-gradient(#4444aa 1px, transparent 1px);
+    background-size: 8px 8px;
+    color: #00ff00;
+    font-family: "Comic Sans MS", "Courier New", cursive;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 25px auto;
+    background: #000066;
+    border: 5px ridge #cccccc;
+    padding: 15px;
+    box-shadow: 0 0 25px #ff00ff;
+}
+
+h1 {
+    font-size: clamp(28px, 7vw, 55px);
+    color: #ffff00;
+    text-shadow: 3px 3px #ff00ff, 6px 6px #00ffff;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 3px 3px #ff00ff; }
+    to { text-shadow: 3px 3px #00ffff, 0 0 20px white; }
+}
+
+.subtitle {
+    color: #ff66ff;
+    font-size: 17px;
+}
+
+hr {
+    border: 0;
+    border-top: 3px dashed #ffff00;
+    margin: 20px 0;
+}
+
+nav {
+    background: #ff00ff;
+    padding: 12px;
+    border: 3px outset white;
+}
+
+nav a {
+    color: yellow;
+    font-weight: bold;
+    margin: 0 10px;
+    text-decoration: underline;
+}
+
+nav a:hover {
+    color: cyan;
+    background: black;
+}
+
+h2 {
+    color: #00ffff;
+    text-decoration: underline;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    color: #ffff00;
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.marquee span {
+    display: inline-block;
+    animation: scroll 12s linear infinite;
+}
+
+@keyframes scroll {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+.card {
+    background: #000033;
+    border: 3px ridge #ff00ff;
+    margin: 20px 0;
+    padding: 15px;
+}
+
+.big-button {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 8px;
+    background: linear-gradient(#ff00ff, #990099);
+    border: 3px outset white;
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.big-button:active {
+    border-style: inset;
+}
+
+.counter {
+    display: inline-block;
+    background: black;
+    color: lime;
+    border: 2px inset white;
+    padding: 7px 15px;
+    font-family: monospace;
+    font-size: 22px;
+    letter-spacing: 4px;
+}
+
+.star {
+    color: yellow;
+    font-size: 25px;
+    animation: blink .7s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: .25; }
+}
+
+input, textarea {
+    background: black;
+    color: lime;
+    border: 2px inset white;
+    padding: 10px;
+    font-family: monospace;
+    max-width: 100%;
+}
+
+footer {
+    color: #ff99ff;
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+#guestMessages {
+    color: white;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="star">★ ☆ ★ ☆ ★ ☆ ★</div>
+
+    <h1>Clarin Files!</h1>
+
+    <div class="subtitle">
+        ~*~ The School type shit ~*~
+    </div>
+
+    <div class="marquee">
+        <span>✦ Hello motherfuckers, you found CLARINFILES✦</span>
+    </div>
+
+    <section id="home">
+
+        <div class="card">
+            <h2>HELLO, INTERFAG!</h2>
+            <p>This website is about CC.
+                Like this shit:
+            </p>
+            <img src="image.png" width="50%">
+            <p>As you can see its a massive govt-slop shithole that ruins my life</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>★ ABOUT ME ★</h2>
+        <div class="card">
+            <p>
+                Name: REDACTED<br>
+                Age: REDACTED<br>
+                Location: IRELAND<br>
+                Favourite music: Ur mum at 3 am<br>
+                Favourite colour: Ur mum
+            </p>
+            <p>☻ Just another human surfing the information superhighway! ☻</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <p class="star">THANKS FOR VISITING!!!</p>
+
+    <footer>
+        © My  ass <br>
+        Made with enslaved clankers<br>
+        <br>
+        <span style="color:yellow">[ BEST WEBSITE ON THE INTERNET ]</span>
+    </footer>
+
+</div>
+
+<script>
+const counter = document.getElementById("counter");
+
+let visits = Number(localStorage.getItem("retroVisits") || 1);
+visits++;
+
+localStorage.setItem("retroVisits", visits);
+counter.textContent = String(visits).padStart(6, "0");
+
+const form = document.getElementById("guestForm");
+const messages = document.getElementById("guestMessages");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("guestName").value;
+    const message = document.getElementById("guestText").value;
+
+    const entry = document.createElement("p");
+    const heading = document.createElement("strong");
+    const content = document.createElement("span");
+
+    heading.textContent = "★ " + name + ": ";
+    content.textContent = message;
+
+    entry.append(heading, content);
+    messages.prepend(entry);
+
+    form.reset();
+});
+</script>
+
+</body>
+</html>
